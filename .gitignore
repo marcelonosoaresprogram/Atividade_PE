@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# LaTeX (Auxiliary files generated during compilation)
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.pdfsync
+*.blg
+*.bbl
+*.run.xml
+*-blx.bib
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store

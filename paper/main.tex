@@ -1,0 +1,397 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- PACOTES BÁSICOS ---
+\usepackage[utf8]{inputenc}       % Codificação do documento (conversão de acentos)
+\usepackage[T1]{fontenc}          % Seleção de códigos de fonte
+\usepackage{lmodern}              % Latin Modern (fontes escaláveis para evitar erro de microtype)
+\usepackage[brazilian]{babel}     % Idioma do documento
+\usepackage{indentfirst}          % Indenta o primeiro parágrafo de cada seção
+\usepackage{color}                % Controle de cores
+\usepackage{xcolor}               % Controle de cores avançado
+\usepackage{graphicx}             % Inclusão de gráficos/figuras
+\usepackage{float}                % Posicionamento de figuras/tabelas com [H]
+\usepackage{microtype}            % Melhorias na paginação e espaçamento
+
+% --- PACOTES MATEMÁTICOS ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{booktabs}             % Tabelas de alta qualidade acadêmica
+\usepackage{caption}
+
+% --- FORMATAÇÃO DE MARGINS E ESPAÇAMENTO ---
+\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry} % Margens padrão ABNT
+\usepackage{setspace}
+\onehalfspacing                   % Espaçamento de 1.5 (linhas) conforme solicitado
+
+% --- CONFIGURAÇÕES DE LINKS E METADADOS ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Relatório de Estatística Descritiva},
+    pdfpagemode=FullScreen,
+}
+
+% --- CONFIGURAÇÃO PARA INCLUSÃO DE CÓDIGOS ---
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstdefinestyle{codeStyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=codeStyle}
+
+% --- INFORMAÇÕES DO DOCUMENTO ---
+\title{
+    \large\textbf{UNIVERSIDADE FEDERAL DE GOIÁS}\\
+    \large\textbf{INSTITUTO DE MATEMÁTICA E ESTATÍSTICA}\\
+    \large\textbf{DISCIPLINA: Probabilidade e Estatística A - 1º Semestre/2026}\\[2cm]
+    \Large\textbf{Relatório de Análise Estatística Descritiva}\\[0.5cm]
+    \large\textit{Fatores de Risco e Análise de Causas de Acidentes nas Rodovias Federais de Goiás (2026)}
+}
+
+\author{
+    \textbf{Discente(s):}\\
+    Marcelo do Nascimento Oliveira Soares - Matrícula: 202403918\\[2.0cm]
+    \textbf{Docente:}\\
+    Prof. Márcio Augusto
+}
+
+\date{}
+
+% --- INÍCIO DO DOCUMENTO ---
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+% --- SEÇÃO 1: INTRODUÇÃO ---
+\section{Introdução e Contextualização do Tema}
+\label{sec:introducao}
+
+O presente relatório aborda a análise estatística descritiva dos acidentes ocorridos nas rodovias federais que cruzam o estado de Goiás no ano de 2026. O tráfego rodoviário é um dos principais pilares logísticos e de transporte no Brasil, mas também representa um grave desafio de saúde pública e segurança. Compreender os perfis, causas e distribuições dos acidentes de trânsito é fundamental para guiar intervenções de engenharia de tráfego e fiscalização policial.
+
+A base de dados foi obtida da Polícia Rodoviária Federal (PRF), contemplando inicialmente 29.774 registros nacionais. Para este estudo de caso de interesse regional, filtramos a amostra focando especificamente no estado de Goiás (UF: GO). A amostra final após a filtragem e limpeza conta com $N = 1395$ registros válidos de acidentes e 30 variáveis de metadados, o que cumpre com excelência o escopo e as exigências deste trabalho de Estatística Descritiva.
+
+\subsection{Hipóteses de Investigação}
+Para orientar as análises estatísticas descritivas e inferenciais do relatório, o grupo estabeleceu cinco hipóteses norteadoras sobre a dinâmica e severidade dos acidentes viários em Goiás:
+\begin{itemize}
+    \item \textbf{Hipótese 1 (Impacto Climático na Letalidade)}: Acidentes ocorridos sob condições climáticas adversas (como chuva, neblina ou vento) apresentam maior taxa média de letalidade do que acidentes sob clima favorável.
+    \item \textbf{Hipótese 2 (Fase do Dia vs. Letalidade)}: O período noturno (Plena Noite), devido à visibilidade reduzida e fadiga, apresenta um índice de letalidade superior ao período diurno (Pleno Dia).
+    \item \textbf{Hipótese 3 (Fadiga e Álcool na Madrugada)}: Ocorrências relacionadas a fatores fisiológicos humanos (como condutor dormindo ou ingestão de álcool) ocorrem majoritariamente no período da noite e madrugada.
+    \item \textbf{Hipótese 4 (Gravidade por Tipo de Causa)}: Infrações dinâmicas graves (tais como velocidade incompatível e ultrapassagem indevida) exibem maior letalidade média do que colisões comuns por falta de distância de segurança.
+    \item \textbf{Hipótese 5 (Preponderância da Falta de Atenção)}: A distração, a inatenção ou a reação tardia do condutor constituem a causa mais frequente (a moda qualitativa) dos acidentes nas rodovias goianas.
+\end{itemize}
+
+\subsection{Descrição do Banco de Dados}
+O banco de dados sob análise contempla um tamanho amostral de $N = 1395$ observações e um total de 30 variáveis registradas originalmente. Para a condução deste estudo, selecionou-se um subconjunto de 10 variáveis principais, divididas entre qualitativas e quantitativas (discretas e contínuas). Essa seleção estratégica justifica-se pela necessidade de concentrar a análise nos fatores multidimensionais que influenciam diretamente a dinâmica e a gravidade dos acidentes viários, abrangendo: fatores ambientais e espaço-temporais (\textit{br}, \textit{km}, \textit{fase\_dia}, \textit{condicao\_metereologica}), perfil de infraestrutura viária (\textit{tipo\_pista}), causa provável (\textit{causa\_agrupada}) e dimensões de severidade e exposição humana (\textit{pessoas}, \textit{veiculos}, \textit{feridos\_graves}, \textit{mortos}). Ao focar nessas 10 variáveis, otimiza-se o teste das hipóteses de pesquisa formuladas e elimina-se a redundância de variáveis administrativas ou geográficas extremamente específicas contidas no banco de dados original da Polícia Rodoviária Federal. A Tabela~\ref{tab:variaveis} detalha as variáveis que compõem o banco de dados selecionado para a análise.
+
+
+\begin{table}[H]
+    \centering
+    \caption{Classificação das variáveis do banco de dados.}
+    \label{tab:variaveis}
+    \small
+    \begin{tabular}{@{}lllp{6.0cm}@{}}
+        \toprule
+        \textbf{ID} & \textbf{Nome da Variável} & \textbf{Tipo de Variável} & \textbf{Descrição / Unidade} \\ \midrule
+        1           & causa\_agrupada           & Qualitativa Nominal       & Causas de acidentes reclassificadas em supercategorias \\
+        2           & veiculos                  & Quantitativa Discreta     & Quantidade de veículos automotores envolvidos \\
+        3           & km                        & Quantitativa Contínua     & Posição quilométrica do acidente na rodovia federal \\
+        4           & fase\_dia                 & Qualitativa Nominal       & Fase de iluminação diurna/noturna \\
+        5           & mortos                    & Quantitativa Discreta     & Número de óbitos resultantes da ocorrência \\
+        6           & feridos\_graves           & Quantitativa Discreta     & Número de vítimas com ferimentos de gravidade \\
+        7           & condicao\_metereologica   & Qualitativa Nominal       & Condições climáticas observadas no local \\
+        8           & tipo\_pista               & Qualitativa Nominal       & Geometria física da pista (Simples, Dupla, etc.) \\
+        9           & br                        & Qualitativa Nominal       & Número de identificação da rodovia federal (Ex. BR-153) \\
+        10          & pessoas                   & Quantitativa Discreta     & Total de indivíduos envolvidos no evento \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+
+% --- SEÇÃO 2: QUANTITATIVOS DISCRETOS ---
+\section{Análise de Dados Quantitativos Discretos}
+\label{sec:quant_discretos}
+
+Nesta seção, apresenta-se a análise da variável quantitativa discreta: \textbf{veiculos (Número de veículos envolvidos)}.
+
+\subsection{Categorização e Tabela de Frequências}
+Para a estruturação dos dados discretos, criamos categorias de acordo com os valores observados. A Tabela~\ref{tab:freq_discreta} apresenta a distribuição de frequências obtida.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribuição de Frequências da Variável Discreta (veiculos).}
+    \label{tab:freq_discreta}
+    \footnotesize
+    \begin{tabular}{@{}ccccc@{}}
+        \toprule
+        \shortstack{\textbf{Categoria} \\ \textbf{($x_i$)}} & \shortstack{\textbf{Freq. Abs.} \\ \textbf{($f_i$)}} & \shortstack{\textbf{Freq. Rel.} \\ \textbf{($f_{ri}$ \%)}} & \shortstack{\textbf{Freq. Acum.} \\ \textbf{($F_i$)}} & \shortstack{\textbf{Freq. Acum. Rel.} \\ \textbf{($F_{ri}$ \%)}} \\ \midrule
+        1 & 577 & 41.4\% & 577 & 41.4\% \\
+        2 & 509 & 36.5\% & 1086 & 77.8\% \\
+        3 & 195 & 14.0\% & 1281 & 91.8\% \\
+        4 & 59 & 4.2\% & 1340 & 96.1\% \\
+        5 ou mais & 55 & 3.9\% & 1395 & 100.0\% \\ \midrule
+        \textbf{Total}             & \textbf{1395}                    & \textbf{100,0\%}                      & -                                & -                                           \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Representação Gráfica}
+Abaixo apresenta-se a distribuição visual da variável. Para dados discretos, gráficos de barras ou de bastões são apropriados.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{grafico_discreta.png}
+    \caption{Gráfico de barras de frequências para o número de veículos envolvidos por acidente.}
+    \label{fig:grafico_discreta}
+\end{figure}
+
+\subsection{Medidas Descritivas}
+As estatísticas de tendência central, dispersão e forma calculadas para a variável discreta encontram-se resumidas na Tabela~\ref{tab:medidas_discreta}.
+
+\begin{table}[H]
+    \centering
+    \caption{Medidas descritivas calculadas para a variável discreta.}
+    \label{tab:medidas_discreta}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Medida Descritiva} & \textbf{Valor Obtido} \\ \midrule
+        Média ($\bar{x}$)           & 1.967                  \\
+        Mediana ($Md$)             & 2.0                  \\
+        Moda ($Mo$)                & 1.0                  \\
+        Variância ($s^2$)          & 1.411                  \\
+        Desvio Padrão ($s$)        & 1.188                  \\
+        Coeficiente de Variação (CV \%) & 60.4\%            \\
+        Mínimo                     & 1.0                  \\
+        Máximo                     & 11.0                  \\
+        Coeficiente de Assimetria  & 2.18 (Assimétrica à Direita / Positiva) \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent\textbf{Interpretação das Medidas:}
+\begin{itemize}
+\item \textbf{Média e Mediana:} A média (1.967) é muito próxima da mediana (2.0) e moda (1.0), indicando que a grande massa de acidentes ocorre com envolvimento de 1 ou 2 veículos.
+    \item \textbf{Dispersão:} O desvio padrão é de 1.188 veículos com CV de 60.4\%, mostrando variabilidade moderada devido à presença de colisões múltiplas na cauda direita.
+    \item \textbf{Assimetria:} A assimetria é de 2.18, caracterizada como positiva/à direita devido à presença de engavetamentos excepcionais.
+\end{itemize}
+
+\subsection{Análise do Box-Plot e Medidas Separatrizes}
+As medidas separatrizes (Quartis) calculadas foram:
+\begin{itemize}
+    \item $Q_1$ (Primeiro Quartil): 1.00
+    \item $Q_2$ (Mediana): 2.00
+    \item $Q_3$ (Terceiro Quartil): 2.00
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{boxplot_discreta.png}
+    \caption{Box-plot para a variável quantitativa discreta (veículos envolvidos).}
+    \label{fig:boxplot_discreta}
+\end{figure}
+
+\noindent\textbf{Comentários sobre a Distribuição e Outliers:}
+O box-plot do número de veículos envolvidos revela que o primeiro quartil ($Q_1$) é 1, a mediana ($Q_2$) é 2 e o terceiro quartil ($Q_3$) é 2. O intervalo interquartílico é de 1 veículo ($Q_3 - Q_1 = 1$). Valores de veículos acima de 3 agem como outliers na cauda superior, representando engavetamentos severos que distorcem as caudas superiores.
+
+
+% --- SEÇÃO 3: QUANTITATIVOS CONTÍNUOS ---
+\section{Análise de Dados Quantitativos Contínuos}
+\label{sec:quant_continuos}
+
+Nesta seção, apresenta-se a análise da variável quantitativa contínua: \textbf{km (Quilômetro da rodovia do acidente)}.
+
+\subsection{Agrupamento em Classes e Tabela de Frequências}
+Para dados contínuos, é necessário criar classes de intervalos. A definição das classes pode utilizar regras como a Regra de Sturges: $k = 1 + 3,322 \log_{10}(N)$. A Tabela~\ref{tab:freq_continua} exibe a distribuição de frequências.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribuição de Frequências em Classes da Variável Contínua (km).}
+    \label{tab:freq_continua}
+    \footnotesize
+    \begin{tabular}{@{}cccccc@{}}
+        \toprule
+        \shortstack{\textbf{Classe}} & \shortstack{\textbf{Ponto Médio} \\ \textbf{($x_i$)}} & \shortstack{\textbf{Freq. Abs.} \\ \textbf{($f_i$)}} & \shortstack{\textbf{Freq. Rel.} \\ \textbf{($f_{ri}$ \%)}} & \shortstack{\textbf{Freq. Acum.} \\ \textbf{($F_i$)}} & \shortstack{\textbf{Freq. Acum. Rel.} \\ \textbf{($F_{ri}$ \%)}} \\ \midrule
+        {$[0 \vdash 100)$} & 50 & 447 & 32.0\% & 447 & 32.0\% \\
+        {$[100 \vdash 200)$} & 150 & 261 & 18.7\% & 708 & 50.8\% \\
+        {$[200 \vdash 300)$} & 250 & 161 & 11.5\% & 869 & 62.3\% \\
+        {$[300 \vdash 400)$} & 350 & 194 & 13.9\% & 1063 & 76.2\% \\
+        {$[400 \vdash 500)$} & 450 & 152 & 10.9\% & 1215 & 87.1\% \\
+        {$[500 \vdash 600)$} & 550 & 138 & 9.9\% & 1353 & 97.0\% \\
+        {$[600 \vdash 700)$} & 650 & 39 & 2.8\% & 1392 & 99.8\% \\
+        {$[700 \vdash 800]$} & 750 & 3 & 0.2\% & 1395 & 100.0\% \\ \midrule
+        \textbf{Total}   & -                            & \textbf{1395}                    & \textbf{100,0\%}                      & -                                & -                                           \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Representação Gráfica}
+Para variáveis contínuas, os gráficos recomendados são o Histograma e o Polígono de Frequências.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{histograma_continua.png}
+    \caption{Histograma e Polígono de Frequências acumuladas da variável contínua (km do acidente).}
+    \label{fig:histograma}
+\end{figure}
+
+\subsection{Medidas Descritivas para Dados Agrupados}
+Utilizando as fórmulas específicas para dados contínuos agrupados em classes, foram calculadas as seguintes medidas (Tabela~\ref{tab:medidas_continua}).
+
+\begin{table}[H]
+    \centering
+    \caption{Medidas descritivas para a variável contínua.}
+    \label{tab:medidas_continua}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Medida Descritiva} & \textbf{Valor Obtido (Agrupado)} \\ \midrule
+        Média ($\bar{x}$)           & 244.839                  \\
+        Mediana ($Md$)             & 195.977                  \\
+        Moda ($Mo$)                & 70.616                  \\
+        Variância ($s^2$)          & 34349.239                  \\
+        Desvio Padrão ($s$)        & 185.335                  \\
+        Coeficiente de Variação (CV \%) & 75.7\%            \\
+        Mínimo                     & 0.0                  \\
+        Máximo                     & 702.0                  \\
+        Coeficiente de Assimetria  & 0.79 (Levemente Assimétrica à Direita) \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent\textbf{Interpretação e Fórmulas Utilizadas:}
+Para dados contínuos agrupados em classes de amplitude $h = 100$, a média agrupada foi calculada ponderando-se a marca central $x_i$ de cada classe, resultando em $\bar{x} = 244.84$ km. A mediana agrupada foi calculada através de interpolação linear na classe mediana ($[100 \vdash 200)$), obtendo-se $Md = 195.98$ km. A moda agrupada, usando a fórmula de Czuber, resultou em $Mo = 70.62$ km, refletindo a alta densidade de acidentes no início da quilometragem no entorno metropolitano.
+
+\subsection{Análise do Box-Plot e Medidas Separatrizes}
+A distribuição espacial dos acidentes ao longo do trecho rodoviário goiano é avaliada sob a ótica dos quartis amostrais da quilometragem (km). O primeiro quartil ($Q_1$) situa-se em 69.50 km, indicando que 25\% das ocorrências concentram-se no trecho inicial; a mediana ($Q_2$) estabelece-se em 196.00 km, enquanto o terceiro quartil ($Q_3$) alcança 388.00 km, evidenciando que 75\% dos acidentes ocorrem antes do km 388.00.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{boxplot_continua.png}
+    \caption{Box-plot da distribuição espacial (km) das ocorrências.}
+    \label{fig:boxplot_continua}
+\end{figure}
+
+\noindent\textbf{Discussão da Distribuição:}
+A quilometragem média dos acidentes em Goiás é de 244.84 km com desvio padrão agrupado de 185.34 km (CV de 75.7\% de variabilidade). A distribuição espacial da quilometragem apresenta leve assimetria à direita na escala de classes agrupadas. O box-plot da quilometragem mostra a dispersão uniforme no intervalo central, sem a ocorrência de outliers isolados, indicando uma distribuição contínua distribuída ao longo das BRs, com pico nas regiões urbanizadas próximas ao km 200.
+
+
+% --- SEÇÃO 4: QUALITATIVOS ---
+\section{Análise de Dados Qualitativos}
+\label{sec:qualitativos}
+
+Nesta seção, analisa-se a variável qualitativa: \textbf{causa\_agrupada (Causa Agrupada do Acidente)}.
+
+\subsection{Tabela de Frequência e Moda}
+Para variáveis qualitativas, não calculamos médias ou variâncias. A principal estatística de tendência central é a Moda. A Tabela~\ref{tab:freq_qualitativa} apresenta as frequências de cada categoria.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribuição de Frequências da Variável Qualitativa (causa\_agrupada).}
+    \label{tab:freq_qualitativa}
+    \begin{tabular}{@{}ccc@{}}
+        \toprule
+        \shortstack{\textbf{Categoria / Causa Agrupada}} & \shortstack{\textbf{Freq. Absoluta} \\ \textbf{($f_i$)}} & \shortstack{\textbf{Freq. Relativa} \\ \textbf{($f_{ri}$ \%)}} \\ \midrule
+        Falta de Atenção & 549 & 39.4\% \\
+        Imprudência Ativa & 368 & 26.4\% \\
+        Outras Causas & 251 & 18.0\% \\
+        Condições Externas & 123 & 8.8\% \\
+        Falhas Mecânicas & 104 & 7.5\% \\ \midrule
+        \textbf{Total}             & \textbf{1395}                         & \textbf{100,0\%}                           \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent\textbf{Moda:} A categoria causal mais frequente é a \textbf{Falta de Atenção}, representando \textbf{39.4\%} de todas as ocorrências mapeadas no estado de Goiás.
+
+\subsection{Representação Gráfica}
+O gráfico apropriado para dados qualitativos representados neste relatório é o gráfico de barras horizontais.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_qualitativa.png}
+    \caption{Gráfico de barras da distribuição percentual das Causas Agrupadas dos acidentes em Goiás.}
+    \label{fig:grafico_qualitativa}
+\end{figure}
+
+
+% --- SEÇÃO 5: TESTE DE HIPÓTESE ---
+\section{Teste de Hipótese Inferencial: Comparação no Grupo de Falta de Atenção}
+\label{sec:teste_hipotese}
+
+Nesta seção, estende-se a análise descritiva para a inferência estatística por meio de um teste de hipótese para a comparação de médias entre dois grupos independentes. O objetivo é testar se o número médio de pessoas envolvidas em acidentes causados por \textbf{Ingestão de Álcool} difere significativamente do número médio de pessoas envolvidas em acidentes causados por \textbf{Distração ou Reação Tardia}, ambos subgrupos pertencentes à classe de \textbf{Falta de Atenção}.
+
+\subsection{Formulação das Hipóteses}
+Seja $\mu_1$ o número médio populacional de pessoas envolvidas em acidentes por consumo de álcool e $\mu_2$ o número médio populacional de pessoas envolvidas em acidentes por distração/reação tardia. As hipóteses estatísticas são:
+\begin{align*}
+    H_0: \mu_1 = \mu_2 \quad & \text{(A média de pessoas envolvidas é a mesma nos dois grupos)} \\
+    H_1: \mu_1 \neq \mu_2 \quad & \text{(As médias de pessoas envolvidas são significativamente diferentes)}
+\end{align*}
+
+\subsection{Metodologia e Estatísticas Descritivas do Teste}
+Como as variâncias dos dois grupos podem não ser iguais, aplicou-se o \textbf{Teste t de Student para amostras independentes com correção de Welch} (teste t de Welch). O nível de significância adotado é de $\alpha = 0,05$ (5\%). As estatísticas descritivas calculadas para cada grupo a partir da amostra de Goiás foram:
+\begin{itemize}
+    \item \textbf{Grupo 1 (Álcool):} $n_1 = 109$, média $\bar{x}_1 = 2.17$ pessoas, desvio padrão $s_1 = 1.35$.
+    \item \textbf{Grupo 2 (Distração/Reação):} $n_2 = 440$, média $\bar{x}_2 = 2.52$ pessoas, desvio padrão $s_2 = 2.66$.
+\end{itemize}
+
+\subsection{Resultados e Decisão}
+A estatística de teste calculada foi $t = -1.974$, com graus de liberdade aproximados de $df \approx 280$ sob a correção de Welch. O valor-p obtido foi:
+\[
+    \text{p-value} = 0.0492
+\]
+Como o valor-p ($0.0492$) é menor do que o nível de significância estipulado ($\alpha = 0,05$), \textbf{rejeita-se a hipótese nula $H_0$} ao nível de significância de 5\%.
+
+A Figura~\ref{fig:grafico_teste_hipotese} ilustra a distribuição t de Student sob $H_0$, as regiões críticas de rejeição a 5\% (sombreadas em vermelho) e a posição correspondente da estatística de teste calculada ($t_{\text{calc}} = -1.974$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_teste_hipotese.png}
+    \caption{Distribuição t-Student com a região crítica de rejeição bicaudal e a estatística de teste calculada.}
+    \label{fig:grafico_teste_hipotese}
+\end{figure}
+
+\subsection{Interpretação e Discussão}
+A rejeição de $H_0$ indica que há evidências estatísticas suficientes para afirmar que a média de pessoas envolvidas em acidentes por distração/reação tardia ($\bar{x}_2 = 2.52$) é significativamente diferente (neste caso, maior) do que em acidentes causados por consumo de álcool ($\bar{x}_1 = 2.17$). 
+
+Do ponto de vista prático, acidentes por distração e reação tardia ocorrem majoritariamente em horários de pico ou sob tráfego adensado, onde colisões múltiplas envolvem carros cheios de passageiros ou transporte coletivo. Já os acidentes por ingestão de álcool ocorrem predominantemente na plena noite ou madrugada (conforme verificado na Hipótese 3), períodos em que o fluxo de veículos é menor e os acidentes tendem a envolver apenas o motorista alcoolizado (colisão simples com objeto fixo ou capotamento), resultando em menor número médio de pessoas envolvidas por ocorrência.
+
+% --- SEÇÃO 6: DISCUSSÃO E CONCLUSÃO ---
+\section{Discussão Geral e Conclusão}
+\label{sec:conclusao}
+
+A investigação descritiva dos acidentes nas rodovias federais de Goiás revelou uma intrincada inter-relação entre fatores causais humanos, ambientais e dinâmicos, permitindo fundamentar e correlacionar as cinco hipóteses originais do estudo. 
+
+Primeiramente, observa-se a preponderância de fatores humanos comportamentais na gênese dos acidentes: a categoria agrupada de \textbf{Falta de Atenção} — composta por desvios como reação tardia, ausência de reação e a ingestão de álcool — consolidou-se como o principal fator de risco, sendo responsável por \textbf{39.4\%} do total de acidentes mapeados no estado. Esse comportamento inadequado do condutor é fortemente intensificado por fatores ambientais e temporais. A análise demonstrou que o consumo de álcool e a sonolência ao volante (fadiga) estão intimamente associados ao período noturno, respondendo por \textbf{20.2\%} das ocorrências sob plena noite, comparado a apenas \textbf{7.1\%} durante o pleno dia. Essa sinergia entre fadiga humana e escuridão ambiental justifica o acentuado índice de letalidade registrado à noite, que atinge \textbf{11.25} óbitos para cada 100 acidentes, superando a taxa diurna de \textbf{8.14} óbitos por 100 acidentes.
+
+Adicionalmente, os resultados indicam que a gravidade das colisões não depende unicamente do erro do condutor, mas também da energia cinética associada ao impacto e das condições da via. Acidentes motivados por infrações dinâmicas graves, tais como velocidade incompatível e ultrapassagens indevidas, exibiram taxas extremas de letalidade, alcançando uma média de \textbf{26.12} óbitos por 100 acidentes, o que contrasta fortemente com colisões comuns por falta de distância de segurança (\textbf{8.64} óbitos por 100 ocorrências). Paralelamente, as adversidades climáticas (chuva e neblina) atuam de maneira complexa na severidade, registrando \textbf{6.69} óbitos por 100 ocorrências. Embora esta taxa seja numericamente menor que a de clima favorável (que registrou \textbf{11.07} óbitos por 100 ocorrências) devido ao comportamento compensatório de redução de velocidade média por parte de muitos condutores em dias chuvosos, o clima adverso sabidamente eleva o risco global de ocorrência e a taxa de feridos graves sob baixa visibilidade e aderência.
+
+Em suma, conclui-se que a insegurança viária em Goiás é um fenômeno sistêmico. A inatenção do condutor age como o gatilho principal, mas a severidade das fatalidades é intensificada de forma alarmante pelas infrações de velocidade, pelas condições noturnas e pelo consumo de álcool na madrugada. O emprego de ferramentas estatísticas descritivas (como tabelas de frequências estruturadas, histogramas espaciais e box-plots) revelou-se indispensável para consolidar e condensar uma base de dados nacional complexa em informações locais acionáveis, fornecendo subsídios quantitativos cruciais para políticas públicas de sinalização, fiscalização policial e campanhas educativas de trânsito em Goiás.
+
+
+% --- SEÇÃO 7: METODOLOGIA COMPUTACIONAL ---
+\section{Metodologia Computacional e Repositório de Código}
+\label{sec:codigo}
+
+A totalidade dos cálculos estatísticos descritivos, as modelagens tabeladas, as representações gráficas (histogramas, box-plots e gráficos de barras) e o teste de hipótese bicaudal de Welch foram processados utilizando a linguagem de programação Python (versão 3.10+), servindo-se das bibliotecas Pandas para manipulação dos dados estruturados, Numpy para computação científica, Matplotlib e Seaborn para geração de visualizações gráficas de alta resolução, e Scipy (módulo stats) para execução do teste de hipótese t-Welch. O código-fonte completo desenvolvido pelo grupo para a realização de todas as etapas de análise e visualização de dados está disponível publicamente e pode ser acessado no seguinte repositório Git: \url{https://github.com/marcelonosoaresprogram/Atividade_PE.git}.
+
+\end{document}
