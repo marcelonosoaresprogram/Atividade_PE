@@ -1,41 +1,36 @@
 \documentclass[12pt, a4paper]{article}
 
-% --- PACOTES BÁSICOS ---
-\usepackage[utf8]{inputenc}       % Codificação do documento (conversão de acentos)
-\usepackage[T1]{fontenc}          % Seleção de códigos de fonte
-\usepackage{lmodern}              % Latin Modern (fontes escaláveis para evitar erro de microtype)
-\usepackage[brazilian]{babel}     % Idioma do documento
-\usepackage{indentfirst}          % Indenta o primeiro parágrafo de cada seção
-\usepackage{color}                % Controle de cores
-\usepackage{xcolor}               % Controle de cores avançado
-\usepackage{graphicx}             % Inclusão de gráficos/figuras
-\usepackage{float}                % Posicionamento de figuras/tabelas com [H]
-\usepackage{microtype}            % Melhorias na paginação e espaçamento
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage{indentfirst}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
 
-% --- PACOTES MATEMÁTICOS ---
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsfonts}
-\usepackage{booktabs}             % Tabelas de alta qualidade acadêmica
+\usepackage{booktabs}
 \usepackage{caption}
 
-% --- FORMATAÇÃO DE MARGINS E ESPAÇAMENTO ---
-\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry} % Margens padrão ABNT
+\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry}
 \usepackage{setspace}
-\onehalfspacing                   % Espaçamento de 1.5 (linhas) conforme solicitado
+\onehalfspacing
 
-% --- CONFIGURAÇÕES DE LINKS E METADADOS ---
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
-    filecolor=magenta,      
+    filecolor=magenta,
     urlcolor=cyan,
     pdftitle={Relatório de Estatística Descritiva},
     pdfpagemode=FullScreen,
 }
 
-% --- CONFIGURAÇÃO PARA INCLUSÃO DE CÓDIGOS ---
 \usepackage{listings}
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
@@ -43,26 +38,25 @@
 \definecolor{backcolour}{rgb}{0.96,0.96,0.96}
 
 \lstdefinestyle{codeStyle}{
-    backgroundcolor=\color{backcolour},   
+    backgroundcolor=\color{backcolour},
     commentstyle=\color{codegreen},
     keywordstyle=\color{blue},
     numberstyle=\tiny\color{codegray},
     stringstyle=\color{codepurple},
     basicstyle=\ttfamily\footnotesize,
-    breakatwhitespace=false,         
-    breaklines=true,                 
-    captionpos=b,                    
-    keepspaces=true,                 
-    numbers=left,                    
-    numbersep=5pt,                  
-    showspaces=false,                
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
     showstringspaces=false,
-    showtabs=false,                  
+    showtabs=false,
     tabsize=2
 }
 \lstset{style=codeStyle}
 
-% --- INFORMAÇÕES DO DOCUMENTO ---
 \title{
     \large\textbf{UNIVERSIDADE FEDERAL DE GOIÁS}\\
     \large\textbf{INSTITUTO DE MATEMÁTICA E ESTATÍSTICA}\\
@@ -80,7 +74,6 @@
 
 \date{}
 
-% --- INÍCIO DO DOCUMENTO ---
 \begin{document}
 
 \maketitle
@@ -90,7 +83,6 @@
 \tableofcontents
 \clearpage
 
-% --- SEÇÃO 1: INTRODUÇÃO ---
 \section{Introdução e Contextualização do Tema}
 \label{sec:introducao}
 
@@ -110,7 +102,6 @@ Para orientar as análises estatísticas descritivas e inferenciais do relatóri
 
 \subsection{Descrição do Banco de Dados}
 O banco de dados sob análise contempla um tamanho amostral de $N = 1395$ observações e um total de 30 variáveis registradas originalmente. Para a condução deste estudo, selecionou-se um subconjunto de 10 variáveis principais, divididas entre qualitativas e quantitativas (discretas e contínuas). Essa seleção estratégica justifica-se pela necessidade de concentrar a análise nos fatores multidimensionais que influenciam diretamente a dinâmica e a gravidade dos acidentes viários, abrangendo: fatores ambientais e espaço-temporais (\textit{br}, \textit{km}, \textit{fase\_dia}, \textit{condicao\_metereologica}), perfil de infraestrutura viária (\textit{tipo\_pista}), causa provável (\textit{causa\_agrupada}) e dimensões de severidade e exposição humana (\textit{pessoas}, \textit{veiculos}, \textit{feridos\_graves}, \textit{mortos}). Ao focar nessas 10 variáveis, otimiza-se o teste das hipóteses de pesquisa formuladas e elimina-se a redundância de variáveis administrativas ou geográficas extremamente específicas contidas no banco de dados original da Polícia Rodoviária Federal. A Tabela~\ref{tab:variaveis} detalha as variáveis que compõem o banco de dados selecionado para a análise.
-
 
 \begin{table}[H]
     \centering
@@ -133,8 +124,6 @@ O banco de dados sob análise contempla um tamanho amostral de $N = 1395$ observ
     \end{tabular}
 \end{table}
 
-
-% --- SEÇÃO 2: QUANTITATIVOS DISCRETOS ---
 \section{Análise de Dados Quantitativos Discretos}
 \label{sec:quant_discretos}
 
@@ -217,8 +206,6 @@ As medidas separatrizes (Quartis) calculadas foram:
 \noindent\textbf{Comentários sobre a Distribuição e Outliers:}
 O box-plot do número de veículos envolvidos revela que o primeiro quartil ($Q_1$) é 1, a mediana ($Q_2$) é 2 e o terceiro quartil ($Q_3$) é 2. O intervalo interquartílico é de 1 veículo ($Q_3 - Q_1 = 1$). Valores de veículos acima de 3 agem como outliers na cauda superior, representando engavetamentos severos que distorcem as caudas superiores.
 
-
-% --- SEÇÃO 3: QUANTITATIVOS CONTÍNUOS ---
 \section{Análise de Dados Quantitativos Contínuos}
 \label{sec:quant_continuos}
 
@@ -295,8 +282,6 @@ A distribuição espacial dos acidentes ao longo do trecho rodoviário goiano é
 \noindent\textbf{Discussão da Distribuição:}
 A quilometragem média dos acidentes em Goiás é de 244.84 km com desvio padrão agrupado de 185.34 km (CV de 75.7\% de variabilidade). A distribuição espacial da quilometragem apresenta leve assimetria à direita na escala de classes agrupadas. O box-plot da quilometragem mostra a dispersão uniforme no intervalo central, sem a ocorrência de outliers isolados, indicando uma distribuição contínua distribuída ao longo das BRs, com pico nas regiões urbanizadas próximas ao km 200.
 
-
-% --- SEÇÃO 4: QUALITATIVOS ---
 \section{Análise de Dados Qualitativos}
 \label{sec:qualitativos}
 
@@ -333,8 +318,6 @@ O gráfico apropriado para dados qualitativos representados neste relatório é 
     \label{fig:grafico_qualitativa}
 \end{figure}
 
-
-% --- SEÇÃO 5: TESTE DE HIPÓTESE ---
 \section{Teste de Hipótese Inferencial: Comparação no Grupo de Falta de Atenção}
 \label{sec:teste_hipotese}
 
@@ -371,15 +354,14 @@ A Figura~\ref{fig:grafico_teste_hipotese} ilustra a distribuição t de Student 
 \end{figure}
 
 \subsection{Interpretação e Discussão}
-A rejeição de $H_0$ indica que há evidências estatísticas suficientes para afirmar que a média de pessoas envolvidas em acidentes por distração/reação tardia ($\bar{x}_2 = 2.52$) é significativamente diferente (neste caso, maior) do que em acidentes causados por consumo de álcool ($\bar{x}_1 = 2.17$). 
+A rejeição de $H_0$ indica que há evidências estatísticas suficientes para afirmar que a média de pessoas envolvidas em acidentes por distração/reação tardia ($\bar{x}_2 = 2.52$) é significativamente diferente (neste caso, maior) do que em acidentes causados por consumo de álcool ($\bar{x}_1 = 2.17$).
 
 Do ponto de vista prático, acidentes por distração e reação tardia ocorrem majoritariamente em horários de pico ou sob tráfego adensado, onde colisões múltiplas envolvem carros cheios de passageiros ou transporte coletivo. Já os acidentes por ingestão de álcool ocorrem predominantemente na plena noite ou madrugada (conforme verificado na Hipótese 3), períodos em que o fluxo de veículos é menor e os acidentes tendem a envolver apenas o motorista alcoolizado (colisão simples com objeto fixo ou capotamento), resultando em menor número médio de pessoas envolvidas por ocorrência.
 
-% --- SEÇÃO 6: DISCUSSÃO E CONCLUSÃO ---
 \section{Discussão Geral e Conclusão}
 \label{sec:conclusao}
 
-A investigação descritiva dos acidentes nas rodovias federais de Goiás revelou uma intrincada inter-relação entre fatores causais humanos, ambientais e dinâmicos, permitindo fundamentar e correlacionar as cinco hipóteses originais do estudo. 
+A investigação descritiva dos acidentes nas rodovias federais de Goiás revelou uma intrincada inter-relação entre fatores causais humanos, ambientais e dinâmicos, permitindo fundamentar e correlacionar as cinco hipóteses originais do estudo.
 
 Primeiramente, observa-se a preponderância de fatores humanos comportamentais na gênese dos acidentes: a categoria agrupada de \textbf{Falta de Atenção} — composta por desvios como reação tardia, ausência de reação e a ingestão de álcool — consolidou-se como o principal fator de risco, sendo responsável por \textbf{39.4\%} do total de acidentes mapeados no estado. Esse comportamento inadequado do condutor é fortemente intensificado por fatores ambientais e temporais. A análise demonstrou que o consumo de álcool e a sonolência ao volante (fadiga) estão intimamente associados ao período noturno, respondendo por \textbf{20.2\%} das ocorrências sob plena noite, comparado a apenas \textbf{7.1\%} durante o pleno dia. Essa sinergia entre fadiga humana e escuridão ambiental justifica o acentuado índice de letalidade registrado à noite, que atinge \textbf{11.25} óbitos para cada 100 acidentes, superando a taxa diurna de \textbf{8.14} óbitos por 100 acidentes.
 
@@ -387,8 +369,6 @@ Adicionalmente, os resultados indicam que a gravidade das colisões não depende
 
 Em suma, conclui-se que a insegurança viária em Goiás é um fenômeno sistêmico. A inatenção do condutor age como o gatilho principal, mas a severidade das fatalidades é intensificada de forma alarmante pelas infrações de velocidade, pelas condições noturnas e pelo consumo de álcool na madrugada. O emprego de ferramentas estatísticas descritivas (como tabelas de frequências estruturadas, histogramas espaciais e box-plots) revelou-se indispensável para consolidar e condensar uma base de dados nacional complexa em informações locais acionáveis, fornecendo subsídios quantitativos cruciais para políticas públicas de sinalização, fiscalização policial e campanhas educativas de trânsito em Goiás.
 
-
-% --- SEÇÃO 7: METODOLOGIA COMPUTACIONAL ---
 \section{Metodologia Computacional e Repositório de Código}
 \label{sec:codigo}
 
